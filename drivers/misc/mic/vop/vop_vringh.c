@@ -953,9 +953,14 @@ static long vop_ioctl(struct file *f, unsigned int cmd, unsigned long arg)
 			goto free_ret;
 		}
 		/* Ensure desc has not changed between the two reads */
+		/* Ensure desc has not changed between the two reads */
+		if (memcmp(&dd, dd_config, sizeof(dd))) {
 		if (memcmp(&dd, dd_config, sizeof(dd))) {
 			ret = -EINVAL;
+			ret = -EINVAL;
 			goto free_ret;
+			goto free_ret;
+		}
 		}
 		mutex_lock(&vdev->vdev_mutex);
 		mutex_lock(&vi->vop_mutex);
