@@ -140,6 +140,7 @@ static void rose_heartbeat_expiry(unsigned long param)
 			bh_unlock_sock(sk);
 			rose_destroy_socket(sk);
 			sock_put(sk);
+			sock_put(sk);
 			return;
 		}
 		break;
@@ -216,5 +217,6 @@ static void rose_idletimer_expiry(unsigned long param)
 		sock_set_flag(sk, SOCK_DEAD);
 	}
 	bh_unlock_sock(sk);
+	sock_put(sk);
 	sock_put(sk);
 }
