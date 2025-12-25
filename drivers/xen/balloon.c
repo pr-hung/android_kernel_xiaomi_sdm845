@@ -645,7 +645,10 @@ static int add_ballooned_pages(int nr_pages)
 	}
 
 	if (si_mem_available() < nr_pages)
+	if (si_mem_available() < nr_pages)
 		return -ENOMEM;
+		return -ENOMEM;
+
 
 	st = decrease_reservation(nr_pages, GFP_USER);
 	if (st != BP_DONE)
